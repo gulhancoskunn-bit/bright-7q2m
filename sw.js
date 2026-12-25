@@ -1,5 +1,5 @@
 // Apps on one github.io host share caches, and a neighbour may wipe ours. A second copy sits in IndexedDB.
-const P='obtapp-',C=P+'my2hsxva',F=['./','boot.js','app.bin','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','icon-mask.png'],abs=u=>new URL(u,self.registration.scope).href;
+const P='obtapp-',C=P+'my2jo2p9',F=['./','boot.js','app.bin','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','icon-mask.png'],abs=u=>new URL(u,self.registration.scope).href;
 const db=()=>new Promise((y,n)=>{const r=indexedDB.open(P+'shell',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>y(r.result);r.onerror=()=>n(r.error)});
 const tx=async(m,f)=>{const d=await db();try{return await new Promise((y,n)=>{const t=d.transaction('f',m),q=f(t.objectStore('f'));t.oncomplete=()=>y(q&&q.result);t.onerror=t.onabort=()=>n(t.error)})}finally{d.close()}};
 const resp=x=>new Response(x.b,{headers:{'content-type':x.t}});

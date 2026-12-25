@@ -17,7 +17,7 @@ async function go(code,typed){try{const f=await unlock(code);try{localStorage.se
 // A new deploy installs a new service worker, which takes over this open page. The page is not reloaded here:
 // the app is told (window.__update + an 'appupdate' event) and reloads itself once it has saved and nothing is in progress.
 // While the app stays open, coming back to it after an hour or more asks the server for a newer version.
-window.__v='my2hsxva';
+window.__v='my2jo2p9';
 if('serviceWorker'in navigator){const sw=navigator.serviceWorker;let had=!!sw.controller,reg=null,asked=Date.now();
   sw.register('sw.js').then(r=>{reg=r}).catch(()=>{});
   sw.addEventListener('controllerchange',()=>{if(!had){had=true;return}window.__update=true;window.dispatchEvent(new Event('appupdate'))});
